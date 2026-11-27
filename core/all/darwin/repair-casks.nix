@@ -17,6 +17,8 @@ let
       for meta in "$caskroom"/*/.metadata; do
         receipt="$meta/INSTALL_RECEIPT.json"
         [ -f "$receipt" ] || continue
+        # A renamed cask leaves its old token as a symlink to the new one.
+        [ -L "$(dirname "$meta")" ] && continue
         token="$(basename "$(dirname "$meta")")"
         appdir=/Applications
         if [ -f "$meta/config.json" ]; then
