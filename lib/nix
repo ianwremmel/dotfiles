@@ -401,6 +401,10 @@ dotfiles_nix_apply () {
         if [ "$built" = "$current" ]; then
           do_switch=0
           log "nix-darwin system unchanged; skipping switch (no sudo, no Dock restart)"
+          # The switch is what normally reinstalls casks whose app was deleted
+          # outside brew; run that step directly since the switch is skipped.
+          "$built/sw/bin/dotfiles-repair-casks" \
+            || error 'dotfiles-repair-casks failed; continuing'
         fi
       fi
       if [ "$do_switch" -eq 1 ]; then
