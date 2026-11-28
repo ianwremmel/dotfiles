@@ -1,5 +1,5 @@
 { username, ... }: {
-  imports = [ ./defaults.nix ];
+  imports = [ ./defaults.nix ./repair-casks.nix ];
 
   # System-wide PATH for brew binaries. Casks ship CLI tools under
   # /opt/homebrew/bin/ (e.g., 1password-cli, aws-vault). The user's
