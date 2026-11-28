@@ -17,6 +17,8 @@
 
     masApps = {
       Byword    = 420212497;
+      Numbers   = 361304891;
+      Pages     = 361309726;
       Tailscale = 1475387142;
     };
 
